@@ -185,6 +185,25 @@ DEFAULT_MACHINES = [
             "current":      {"unit": "A",    "rated": 38.0,  "max": 52.0,  "min": 5.0,  "description": "Full-load phase current"},
             "winding_temp": {"unit": "°C",   "rated": 85.0,  "max": 125.0, "min": 30.0, "description": "Internal stator winding thermal probe"}
         }
+    },
+    {
+        "machine_id": "MCH-V001",
+        "machine_name": "Flow Control Valve CV-12",
+        "machine_type": "Control Valve",
+        "manufacturer": "Emerson Fisher",
+        "model_number": "GX-200",
+        "installation_date": "2023-01-15",
+        "location": "Section C - Chemical Refining Header",
+        "notes": "Pneumatic modulating globe control valve for precision chemical metering.",
+        "status": "active",
+        "rated_parameters": {
+            "valve_position":    {"unit": "%",    "rated": 65.0, "max": 75.0,  "min": 20.0, "description": "Modulated stem stroke opening percentage"},
+            "inlet_pressure":    {"unit": "PSI",  "rated": 95.0, "max": 115.0, "min": 75.0, "description": "Upstream process fluid pressure"},
+            "outlet_pressure":   {"unit": "PSI",  "rated": 45.0, "max": 55.0,  "min": 38.0, "description": "Downstream delivered fluid pressure"},
+            "fluid_temp":        {"unit": "°C",   "rated": 52.0, "max": 70.0,  "min": 20.0, "description": "Process fluid temperature"},
+            "flow_rate":         {"unit": "m³/h", "rated": 85.0, "max": 100.0, "min": 75.0, "description": "Delivered fluid volumetric flow rate"},
+            "actuator_pressure": {"unit": "bar",  "rated": 4.2,  "max": 5.0,   "min": 3.2,  "description": "Pneumatic diaphragm instrument pressure"}
+        }
     }
 ]
 

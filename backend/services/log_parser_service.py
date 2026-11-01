@@ -15,20 +15,35 @@ logger = logging.getLogger(__name__)
 
 # Generalized regex patterns matching common industrial telemetry terms
 COMMON_METRIC_PATTERNS = {
-    "temperature": r"(?i)(?:temp(?:erature)?|casing\s*temp|winding\s*temp)[:\s]*([0-9]+\.?[0-9]*)\s*(?:°?[CF]|deg)?",
+    "temperature": r"(?i)(?:temp(?:erature)?|casing\s*temp|winding\s*temp|fluid\s*temp)[:\s]*([0-9]+\.?[0-9]*)\s*(?:°?[CF]|deg)?",
     "vibration": r"(?i)(?:vibr(?:ation)?|de_vib|housing\s*vib)[:\s]*([0-9]+\.?[0-9]*)\s*(?:mm\/s|g|m\/s2)?",
     "belt_speed": r"(?i)(?:belt\s*speed|line\s*speed|travel\s*speed)[:\s]*([0-9]+\.?[0-9]*)\s*(?:m\/s|m\/min|ft\/s)?",
     "belt_tension": r"(?i)(?:belt\s*tension|takeup\s*tension|tension)[:\s]*([0-9]+\.?[0-9]*)\s*(?:N|kN|lbs)?",
     "load_weight": r"(?i)(?:load(?:_weight)?|throughput|mass)[:\s]*([0-9]+\.?[0-9]*)\s*(?:kg|ton|lbs)?",
-    "pressure": r"(?i)(?:press(?:ure)?|head\s*pressure|steam\s*pressure)[:\s]*([0-9]+\.?[0-9]*)\s*(?:psi|bar|kPa|MPa)?",
-    "rpm": r"(?i)(?:rpm|rotational\s*speed|rotor\s*speed)[:\s]*([0-9]+\.?[0-9]*)",
+    "pressure": r"(?i)(?:press(?:ure)?|head\s*pressure|steam\s*pressure|inlet\s*pressure|outlet\s*pressure|actuator\s*pressure)[:\s]*([0-9]+\.?[0-9]*)\s*(?:psi|bar|kPa|MPa)?",
+    "rpm": r"(?i)(?:rpm|rotational\s*speed|rotor\s*speed|spindle\s*speed)[:\s]*([0-9]+\.?[0-9]*)",
     "voltage": r"(?i)(?:volt(?:age)?|supply\s*voltage)[:\s]*([0-9]+\.?[0-9]*)\s*[Vv]?",
     "current": r"(?i)(?:curr(?:ent)?|motor\s*current|amps)[:\s]*([0-9]+\.?[0-9]*)\s*[Aa]?",
-    "flow_rate": r"(?i)(?:flow(?:_rate)?|delivery\s*rate)[:\s]*([0-9]+\.?[0-9]*)\s*(?:m3\/h|gpm|l\/s)?",
+    "flow_rate": r"(?i)(?:flow(?:_rate)?|delivery\s*rate)[:\s]*([0-9]+\.?[0-9]*)\s*(?:m3\/h|gpm|l\/s|cfm)?",
+    "valve_position": r"(?i)(?:valve\s*position|valve\s*pos|opening)[:\s]*([0-9]+\.?[0-9]*)\s*%?",
     "winding_temp": r"(?i)(?:winding\s*temp(?:erature)?)[:\s]*([0-9]+\.?[0-9]*)\s*(?:°?[CF]|deg)?",
     "steam_inlet_temp": r"(?i)(?:steam\s*(?:inlet)?\s*temp(?:erature)?)[:\s]*([0-9]+\.?[0-9]*)\s*(?:°?[CF]|deg)?",
     "health_score": r"(?i)health[_\s]?score[:\s]*([0-9]+\.?[0-9]*)"
 }
+
+COMMON_UNIT_SUFFIXES = [
+    "_psi", "_bar", "_pct", "_c", "_f", "_m3h", "_m3/h", "_mms", "_mm/s", "_mps", "_m/s", 
+    "_a", "_amp", "_amps", "_v", "_volt", "_volts", "_n", "_kn", "_kg", "_rpm", "_cfm", 
+    "_kgh", "_hz", "_s", "_sec", "_mmpm"
+]
+
+def strip_metric_suffix(key: str) -> str:
+    k = key.strip().lower().replace(" ", "_").replace("-", "_")
+    for suf in COMMON_UNIT_SUFFIXES:
+        if k.endswith(suf):
+            k = k[:-len(suf)]
+            break
+    return k
 
 
 def parse_pdf_log(file_bytes: bytes) -> Dict[str, Any]:
@@ -95,31 +110,39 @@ def parse_csv_log(file_bytes: bytes) -> Dict[str, Any]:
         max_val = round(max(values), 2)
         min_val = round(min(values), 2)
 
-        # For vibration, temperature, and current, peak/stress value is critical
-        if "vib" in col:
-            raw_metrics["vibration"] = max_val
-        elif "temp" in col and "winding" in col:
-            raw_metrics["winding_temp"] = max_val
-        elif "temp" in col:
-            raw_metrics["temperature"] = max_val
-        elif "belt" in col and "speed" in col:
-            raw_metrics["belt_speed"] = avg_val
-        elif "tension" in col:
-            raw_metrics["belt_tension"] = min_val # loss of tension is critical
-        elif "rpm" in col or "speed" in col:
-            raw_metrics["rpm"] = avg_val
-        elif "pressure" in col:
-            raw_metrics["pressure"] = avg_val
-        elif "volt" in col:
-            raw_metrics["voltage"] = avg_val
-        elif "curr" in col:
-            raw_metrics["current"] = max_val
-        elif "flow" in col:
-            raw_metrics["flow_rate"] = avg_val
-        elif "load" in col or "weight" in col:
-            raw_metrics["load_weight"] = max_val
+        lower_col = col.lower()
+
+        # Decide representative stress value:
+        # Downward sensitive metrics: loss of tension, actuator pressure loss, outlet starvation, feedwater, coolant
+        if any(term in lower_col for term in ["tension", "actuator", "outlet", "feedwater", "coolant"]):
+            rep_val = min_val if abs(min_val - avg_val) >= abs(max_val - avg_val) else avg_val
+        # Upward sensitive metrics: vibration, temperature, current, load, inlet overpressure, valve hunting
+        elif any(term in lower_col for term in ["vib", "temp", "curr", "load", "weight", "inlet", "valve_pos"]):
+            rep_val = max_val if abs(max_val - avg_val) >= abs(min_val - avg_val) else avg_val
         else:
-            raw_metrics[col] = avg_val
+            rep_val = avg_val
+
+        clean_col = strip_metric_suffix(col)
+
+        # Store both exact column and suffix-stripped key (e.g. inlet_pressure_psi and inlet_pressure)
+        raw_metrics[col] = rep_val
+        raw_metrics[clean_col] = rep_val
+
+        # Also store common canonical fallback aliases if not already populated
+        if "vib" in lower_col and "vibration" not in raw_metrics:
+            raw_metrics["vibration"] = max_val
+        elif "temp" in lower_col and "winding" in lower_col and "winding_temp" not in raw_metrics:
+            raw_metrics["winding_temp"] = max_val
+        elif "temp" in lower_col and "temperature" not in raw_metrics:
+            raw_metrics["temperature"] = max_val
+        elif "curr" in lower_col and "current" not in raw_metrics:
+            raw_metrics["current"] = max_val
+        elif "rpm" in lower_col and "rpm" not in raw_metrics:
+            raw_metrics["rpm"] = avg_val
+        elif "flow" in lower_col and "flow_rate" not in raw_metrics:
+            raw_metrics["flow_rate"] = rep_val
+        elif ("pressure" in lower_col or "press" in lower_col) and "pressure" not in raw_metrics:
+            raw_metrics["pressure"] = rep_val
 
         stats_summary.append(f"{col}: avg={avg_val}, max={max_val}, min={min_val}")
 

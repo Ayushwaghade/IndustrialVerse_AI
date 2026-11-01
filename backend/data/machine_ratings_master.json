@@ -1,0 +1,562 @@
+{
+  "description": "Master Industrial Equipment Specifications & Nameplate Ratings for IndustrialVerse AI",
+  "version": "1.0.0",
+  "total_machines": 10,
+  "standards_basis": "ISO 10816-3 (Vibration), NEMA MG-1 (Motor Insulation), ASME BPVC (Pressure Limits)",
+  "machines": [
+    {
+      "machine_id": "MCH-C001",
+      "machine_slug": "conveyor_belt",
+      "machine_name": "Conveyor Belt Line-1",
+      "machine_type": "Conveyor Belt",
+      "manufacturer": "Siemens Intralogistics",
+      "model_number": "SC-400X",
+      "location": "Section A - Production Line 1",
+      "description": "Continuous heavy-duty industrial belt conveyor for parts transfer and stamping lines.",
+      "rated_parameters": {
+        "belt_speed": {
+          "unit": "m/s",
+          "rated": 2.5,
+          "min": 1.0,
+          "max": 4.0,
+          "description": "Linear belt travel speed. Below 1.0 indicates severe slippage or drive failure."
+        },
+        "motor_current": {
+          "unit": "A",
+          "rated": 12.0,
+          "min": 3.0,
+          "max": 18.0,
+          "description": "Drive motor current. Spikes above 18A signal roller jamming or mechanical overload."
+        },
+        "temperature": {
+          "unit": "°C",
+          "rated": 42.0,
+          "min": 10.0,
+          "max": 70.0,
+          "description": "Head/tail roller bearing temperature. Over 70°C signals lubrication breakdown."
+        },
+        "belt_tension": {
+          "unit": "N",
+          "rated": 800.0,
+          "min": 450.0,
+          "max": 1200.0,
+          "description": "Take-up carriage tension. Loss below 450N causes belt sag and drive pulley glazing."
+        },
+        "vibration": {
+          "unit": "mm/s",
+          "rated": 1.2,
+          "min": 0.0,
+          "max": 4.0,
+          "description": "Drive assembly vibration velocity (ISO 10816-3 Zone A/B). Above 4.0 is warning."
+        },
+        "load_weight": {
+          "unit": "kg",
+          "rated": 450.0,
+          "min": 0.0,
+          "max": 800.0,
+          "description": "Conveyed mass throughput. Above 800kg causes structural frame deflection."
+        },
+        "voltage": {
+          "unit": "V",
+          "rated": 400.0,
+          "min": 380.0,
+          "max": 420.0,
+          "description": "3-phase supply line voltage. Fluctuations beyond 5% cause motor overheating."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-T001",
+      "machine_slug": "steam_turbine",
+      "machine_name": "Steam Turbine T1",
+      "machine_type": "Steam Turbine",
+      "manufacturer": "General Electric Power",
+      "model_number": "ST-9000",
+      "location": "Section D - Power Generation",
+      "description": "High-pressure co-generation steam turbine generating 11kV factory grid power.",
+      "rated_parameters": {
+        "rpm": {
+          "unit": "RPM",
+          "rated": 3000.0,
+          "min": 2800.0,
+          "max": 3200.0,
+          "description": "Turbine rotor synchronized speed. Overspeed above 3200 RPM triggers emergency trip."
+        },
+        "steam_pressure": {
+          "unit": "PSI",
+          "rated": 320.0,
+          "min": 250.0,
+          "max": 380.0,
+          "description": "Main steam throttle pressure. Above 380 PSI risks casing seal rupture."
+        },
+        "casing_temp": {
+          "unit": "°C",
+          "rated": 195.0,
+          "min": 150.0,
+          "max": 230.0,
+          "description": "High-pressure casing temperature. Above 230°C causes differential rotor expansion."
+        },
+        "steam_inlet_temp": {
+          "unit": "°C",
+          "rated": 480.0,
+          "min": 400.0,
+          "max": 540.0,
+          "description": "Superheated steam throttle temp. Drops below 400°C cause wet steam droplet erosion."
+        },
+        "vibration": {
+          "unit": "mm/s",
+          "rated": 3.5,
+          "min": 0.0,
+          "max": 7.5,
+          "description": "Rotor shaft vibration velocity. Above 7.5 mm/s risks catastrophic blade strike."
+        },
+        "generator_current": {
+          "unit": "A",
+          "rated": 175.0,
+          "min": 50.0,
+          "max": 220.0,
+          "description": "Electrical alternator stator phase current. Above 220A causes coil insulation burn."
+        },
+        "voltage": {
+          "unit": "V",
+          "rated": 11000.0,
+          "min": 10500.0,
+          "max": 11500.0,
+          "description": "Generated medium voltage output."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-P001",
+      "machine_slug": "centrifugal_pump",
+      "machine_name": "Centrifugal Pump P1",
+      "machine_type": "Centrifugal Pump",
+      "manufacturer": "Grundfos Industrial",
+      "model_number": "CR-120",
+      "location": "Section C - Cooling Water Circuit",
+      "description": "Primary high-capacity cooling loop circulation pump for heat exchangers.",
+      "rated_parameters": {
+        "rpm": {
+          "unit": "RPM",
+          "rated": 2900.0,
+          "min": 2600.0,
+          "max": 3100.0,
+          "description": "Pump shaft rotation speed."
+        },
+        "discharge_pressure": {
+          "unit": "PSI",
+          "rated": 115.0,
+          "min": 80.0,
+          "max": 145.0,
+          "description": "Discharge head pressure. Drop below 80 PSI indicates internal cavitation."
+        },
+        "flow_rate": {
+          "unit": "m³/h",
+          "rated": 120.0,
+          "min": 80.0,
+          "max": 150.0,
+          "description": "Volumetric water delivery rate. Loss of flow starves plant cooling circuits."
+        },
+        "casing_temp": {
+          "unit": "°C",
+          "rated": 68.0,
+          "min": 20.0,
+          "max": 88.0,
+          "description": "Pump volute & seal chamber temperature. High heat destroys mechanical face seals."
+        },
+        "vibration": {
+          "unit": "mm/s",
+          "rated": 2.2,
+          "min": 0.0,
+          "max": 5.5,
+          "description": "Impeller housing vibration. Spikes indicate cavitation pitting or hydraulic unbalance."
+        },
+        "motor_current": {
+          "unit": "A",
+          "rated": 25.0,
+          "min": 5.0,
+          "max": 34.0,
+          "description": "Motor full-load current. Current surge signals internal impeller rubbing."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-E001",
+      "machine_slug": "electric_motor",
+      "machine_name": "Electric Drive Motor M1",
+      "machine_type": "Electric Motor",
+      "manufacturer": "ABB Drives",
+      "model_number": "M3BP-315",
+      "location": "Section B - Milling Station",
+      "description": "Continuous 3-phase induction motor driving primary plant mechanical reduction mills.",
+      "rated_parameters": {
+        "rpm": {
+          "unit": "RPM",
+          "rated": 1450.0,
+          "min": 1380.0,
+          "max": 1550.0,
+          "description": "Rotor shaft speed under 50Hz 4-pole synchronous supply."
+        },
+        "winding_temp": {
+          "unit": "°C",
+          "rated": 85.0,
+          "min": 30.0,
+          "max": 125.0,
+          "description": "Stator winding temperature (NEMA Class F). Temperatures over 125°C degrade insulation."
+        },
+        "bearing_temp": {
+          "unit": "°C",
+          "rated": 65.0,
+          "min": 20.0,
+          "max": 95.0,
+          "description": "Drive-end roller bearing temperature. Above 95°C melts grease lubricant."
+        },
+        "vibration": {
+          "unit": "mm/s",
+          "rated": 2.0,
+          "min": 0.0,
+          "max": 4.8,
+          "description": "Overall housing vibration (ISO 10816 Class II). Above 4.8 mm/s indicates misalignment."
+        },
+        "motor_current": {
+          "unit": "A",
+          "rated": 38.0,
+          "min": 5.0,
+          "max": 50.0,
+          "description": "Continuous phase draw. Sustained 50A+ trips thermal overload relays."
+        },
+        "voltage": {
+          "unit": "V",
+          "rated": 400.0,
+          "min": 380.0,
+          "max": 420.0,
+          "description": "Balanced 3-phase line supply voltage."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-H001",
+      "machine_slug": "hydraulic_press",
+      "machine_name": "Hydraulic Press HP-99",
+      "machine_type": "Hydraulic Press",
+      "manufacturer": "Schuler Metalforming",
+      "model_number": "HP-1200T",
+      "location": "Section A - Heavy Forging Bay",
+      "description": "1,200-ton hydraulic stamping and forging press with proportional servo valves.",
+      "rated_parameters": {
+        "hydraulic_pressure": {
+          "unit": "bar",
+          "rated": 200.0,
+          "min": 150.0,
+          "max": 260.0,
+          "description": "Main ram hydraulic circuit pressure. Over 260 bar risks high-pressure hose burst."
+        },
+        "oil_temp": {
+          "unit": "°C",
+          "rated": 48.0,
+          "min": 20.0,
+          "max": 75.0,
+          "description": "Hydraulic fluid reservoir temperature. Over 75°C degrades oil viscosity and fries seals."
+        },
+        "cycle_time": {
+          "unit": "s",
+          "rated": 12.0,
+          "min": 7.0,
+          "max": 19.0,
+          "description": "Single stroke cycle time. Slowdowns past 19s indicate internal bypass leakage."
+        },
+        "vibration": {
+          "unit": "mm/s",
+          "rated": 1.5,
+          "min": 0.0,
+          "max": 4.2,
+          "description": "Hydraulic pump and manifold vibration."
+        },
+        "motor_current": {
+          "unit": "A",
+          "rated": 45.0,
+          "min": 10.0,
+          "max": 60.0,
+          "description": "Main hydraulic pump drive motor amperage."
+        },
+        "ram_displacement": {
+          "unit": "mm",
+          "rated": 350.0,
+          "min": 300.0,
+          "max": 380.0,
+          "description": "Linear ram stroke travel depth."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-M001",
+      "machine_slug": "cnc_milling_center",
+      "machine_name": "CNC Milling Center X1",
+      "machine_type": "CNC Milling Center",
+      "manufacturer": "DMG MORI",
+      "model_number": "DMU-50",
+      "location": "Section E - Precision Toolroom",
+      "description": "High-precision 5-axis CNC machining center for aerospace titanium components.",
+      "rated_parameters": {
+        "spindle_rpm": {
+          "unit": "RPM",
+          "rated": 8000.0,
+          "min": 6500.0,
+          "max": 10000.0,
+          "description": "High-speed electro-spindle rotation speed."
+        },
+        "spindle_temp": {
+          "unit": "°C",
+          "rated": 38.0,
+          "min": 15.0,
+          "max": 62.0,
+          "description": "Spindle core bearing temperature. Above 62°C introduces thermal part distortion."
+        },
+        "feed_rate": {
+          "unit": "mm/min",
+          "rated": 1200.0,
+          "min": 400.0,
+          "max": 2200.0,
+          "description": "Axis cutting feed rate."
+        },
+        "vibration": {
+          "unit": "mm/s",
+          "rated": 0.8,
+          "min": 0.0,
+          "max": 3.2,
+          "description": "Tool holder chatter vibration. Above 3.2 mm/s ruins surface finish and breaks inserts."
+        },
+        "motor_current": {
+          "unit": "A",
+          "rated": 16.0,
+          "min": 3.0,
+          "max": 26.0,
+          "description": "Spindle drive motor current."
+        },
+        "coolant_pressure": {
+          "unit": "bar",
+          "rated": 5.0,
+          "min": 2.5,
+          "max": 8.0,
+          "description": "Through-spindle coolant delivery pressure. Drops below 2.5 bar burn carbide tooling."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-A001",
+      "machine_slug": "air_compressor",
+      "machine_name": "Screw Air Compressor AC-01",
+      "machine_type": "Air Compressor",
+      "manufacturer": "Atlas Copco",
+      "model_number": "GA-75",
+      "location": "Utility Building - Compressor Room",
+      "description": "Rotary screw plant air compressor supplying 7.5 bar instrument air plant-wide.",
+      "rated_parameters": {
+        "discharge_pressure": {
+          "unit": "PSI",
+          "rated": 125.0,
+          "min": 90.0,
+          "max": 150.0,
+          "description": "Compressed air line delivery pressure. Over 150 PSI triggers pressure relief valve."
+        },
+        "air_temp": {
+          "unit": "°C",
+          "rated": 82.0,
+          "min": 40.0,
+          "max": 105.0,
+          "description": "Compressed air discharge temperature. Over 105°C trips thermal safety switch."
+        },
+        "oil_temp": {
+          "unit": "°C",
+          "rated": 74.0,
+          "min": 35.0,
+          "max": 98.0,
+          "description": "Separator element oil temperature."
+        },
+        "vibration": {
+          "unit": "mm/s",
+          "rated": 1.8,
+          "min": 0.0,
+          "max": 4.5,
+          "description": "Screw rotor bearing assembly vibration."
+        },
+        "motor_current": {
+          "unit": "A",
+          "rated": 65.0,
+          "min": 15.0,
+          "max": 85.0,
+          "description": "Compressor main induction drive current."
+        },
+        "flow_rate": {
+          "unit": "CFM",
+          "rated": 450.0,
+          "min": 320.0,
+          "max": 520.0,
+          "description": "Free Air Delivery (FAD) volumetric output."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-B001",
+      "machine_slug": "industrial_boiler",
+      "machine_name": "High-Pressure Steam Boiler B1",
+      "machine_type": "Industrial Boiler",
+      "manufacturer": "Babcock & Wilcox",
+      "model_number": "FM-2000",
+      "location": "Boiler House - Central Steam Plant",
+      "description": "Water-tube natural gas-fired steam boiler supplying high-pressure thermal processing steam.",
+      "rated_parameters": {
+        "steam_pressure": {
+          "unit": "PSI",
+          "rated": 250.0,
+          "min": 180.0,
+          "max": 300.0,
+          "description": "Steam drum operating pressure. Above 300 PSI lifts mechanical relief valves."
+        },
+        "steam_temp": {
+          "unit": "°C",
+          "rated": 210.0,
+          "min": 160.0,
+          "max": 235.0,
+          "description": "Saturated steam outlet temperature."
+        },
+        "flue_gas_temp": {
+          "unit": "°C",
+          "rated": 160.0,
+          "min": 120.0,
+          "max": 210.0,
+          "description": "Stack exhaust temperature. High temperatures indicate internal heat exchanger fouling."
+        },
+        "feedwater_flow": {
+          "unit": "m³/h",
+          "rated": 15.0,
+          "min": 10.0,
+          "max": 22.0,
+          "description": "Treated boiler feedwater makeup rate. Starvation risks catastrophic boiler dry-fire."
+        },
+        "fuel_flow": {
+          "unit": "kg/h",
+          "rated": 320.0,
+          "min": 150.0,
+          "max": 420.0,
+          "description": "Natural gas fuel firing rate."
+        },
+        "fan_vibration": {
+          "unit": "mm/s",
+          "rated": 1.4,
+          "min": 0.0,
+          "max": 4.5,
+          "description": "Induced draft (ID) combustion exhaust fan vibration."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-G001",
+      "machine_slug": "power_generator",
+      "machine_name": "Diesel Generator DG-500",
+      "machine_type": "Power Generator",
+      "manufacturer": "Caterpillar Energy",
+      "model_number": "CAT-3512B",
+      "location": "Section F - Emergency Power Station",
+      "description": "500kVA emergency standby diesel generator for uninterrupted plant safety power.",
+      "rated_parameters": {
+        "rpm": {
+          "unit": "RPM",
+          "rated": 1500.0,
+          "min": 1420.0,
+          "max": 1580.0,
+          "description": "Crankshaft rotational speed (fixed for 50Hz electrical synchronization)."
+        },
+        "output_voltage": {
+          "unit": "V",
+          "rated": 400.0,
+          "min": 375.0,
+          "max": 425.0,
+          "description": "Alternator 3-phase output voltage."
+        },
+        "output_current": {
+          "unit": "A",
+          "rated": 220.0,
+          "min": 30.0,
+          "max": 285.0,
+          "description": "Generated electrical current load. Exceeding 285A trips main breaker."
+        },
+        "stator_temp": {
+          "unit": "°C",
+          "rated": 78.0,
+          "min": 25.0,
+          "max": 115.0,
+          "description": "Alternator copper stator winding temperature. Over 115°C threatens insulation breakdown."
+        },
+        "bearing_vibration": {
+          "unit": "mm/s",
+          "rated": 2.1,
+          "min": 0.0,
+          "max": 5.5,
+          "description": "Generator drive-end bearing vibration."
+        },
+        "frequency": {
+          "unit": "Hz",
+          "rated": 50.0,
+          "min": 47.5,
+          "max": 52.5,
+          "description": "AC electrical line frequency. Deviations past 2.5Hz damage factory instrumentation."
+        }
+      }
+    },
+    {
+      "machine_id": "MCH-V001",
+      "machine_slug": "control_valve",
+      "machine_name": "Flow Control Valve CV-12",
+      "machine_type": "Control Valve",
+      "manufacturer": "Emerson Fisher",
+      "model_number": "GX-200",
+      "location": "Section C - Chemical Refining Header",
+      "description": "Pneumatic modulating globe control valve for precision reactor fluid flow metering.",
+      "rated_parameters": {
+        "valve_position": {
+          "unit": "%",
+          "rated": 65.0,
+          "min": 20.0,
+          "max": 75.0,
+          "description": "Modulated stem opening percentage. Above 75% indicates stem friction hunting or valve sizing strain."
+        },
+        "inlet_pressure": {
+          "unit": "PSI",
+          "rated": 95.0,
+          "min": 75.0,
+          "max": 115.0,
+          "description": "Process upstream fluid pressure. Over 115 PSI signals fluid line congestion or valve blockage."
+        },
+        "outlet_pressure": {
+          "unit": "PSI",
+          "rated": 45.0,
+          "min": 38.0,
+          "max": 55.0,
+          "description": "Downstream delivered fluid pressure. Drops below 38 PSI cause process starved delivery."
+        },
+        "fluid_temp": {
+          "unit": "°C",
+          "rated": 52.0,
+          "min": 20.0,
+          "max": 70.0,
+          "description": "Process fluid temperature."
+        },
+        "flow_rate": {
+          "unit": "m³/h",
+          "rated": 85.0,
+          "min": 75.0,
+          "max": 100.0,
+          "description": "Delivered fluid volumetric flow rate. Drops below 75 m³/h indicate delivery flow throttling."
+        },
+        "actuator_pressure": {
+          "unit": "bar",
+          "rated": 4.2,
+          "min": 3.2,
+          "max": 5.0,
+          "description": "Pneumatic diaphragm instrument pressure. Below 3.2 bar causes stem hunting, stick-slip, or lockup."
+        }
+      }
+    }
+  ]
+}

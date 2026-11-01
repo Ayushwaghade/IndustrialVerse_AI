@@ -30,12 +30,52 @@ def compare_readings_to_specs(
         min_val = float(spec.get("min", rated * 0.5)) if "min" in spec else None
         desc = spec.get("description", param_name)
 
-        # Look up value in raw metrics (case-insensitive check)
+        # Look up value in raw metrics (multi-stage matching)
         value = None
+        norm_param = param_name.lower().strip().replace(" ", "_").replace("-", "_")
+        for suf in ["_psi", "_bar", "_pct", "_c", "_f", "_m3h", "_m3/h", "_mms", "_mm/s", "_mps", "_m/s", 
+                    "_a", "_amp", "_amps", "_v", "_volt", "_volts", "_n", "_kn", "_kg", "_rpm", "_cfm", 
+                    "_kgh", "_hz", "_s", "_sec", "_mmpm"]:
+            if norm_param.endswith(suf):
+                norm_param = norm_param[:-len(suf)]
+                break
+
+        # Stage 1: Exact match
         for k, v in raw_metrics.items():
             if k.lower() == param_name.lower():
-                value = float(v)
-                break
+                try:
+                    value = float(v)
+                    break
+                except (ValueError, TypeError):
+                    pass
+
+        # Stage 2: Suffix-stripped normalized match
+        if value is None:
+            for k, v in raw_metrics.items():
+                k_clean = k.lower().strip().replace(" ", "_").replace("-", "_")
+                for suf in ["_psi", "_bar", "_pct", "_c", "_f", "_m3h", "_m3/h", "_mms", "_mm/s", "_mps", "_m/s", 
+                            "_a", "_amp", "_amps", "_v", "_volt", "_volts", "_n", "_kn", "_kg", "_rpm", "_cfm", 
+                            "_kgh", "_hz", "_s", "_sec", "_mmpm"]:
+                    if k_clean.endswith(suf):
+                        k_clean = k_clean[:-len(suf)]
+                        break
+                if k_clean == norm_param:
+                    try:
+                        value = float(v)
+                        break
+                    except (ValueError, TypeError):
+                        pass
+
+        # Stage 3: Substring / prefix-suffix match (e.g. valve_position in valve_position_pct)
+        if value is None:
+            for k, v in raw_metrics.items():
+                k_lower = k.lower()
+                if norm_param in k_lower or k_lower in norm_param:
+                    try:
+                        value = float(v)
+                        break
+                    except (ValueError, TypeError):
+                        pass
         
         # If not present in log, use rated value as nominal placeholder
         is_missing = False
